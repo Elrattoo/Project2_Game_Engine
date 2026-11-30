@@ -16,6 +16,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] bool isGrounded;
 
     private InputAction move;
+    private String playerName;
 
     private void Start()
     {
@@ -24,6 +25,7 @@ public class PlayerController : MonoBehaviour
         move = playerInput.actions.FindAction("Move");
         moveSpeed = 4f;
         jumpForce = 2f;
+        playerName = transform.root.gameObject.name;
     }
 
     private void Update()
@@ -48,8 +50,16 @@ public class PlayerController : MonoBehaviour
             rigidbody.AddForce(Vector2.up * jumpForce);
             rigidbody.gravityScale = 0f;
         }
+        CombatAttack();
     }
 
+    private void CombatAttack()
+    {
+        if (playerInput.actions["Attack"].triggered)
+        {
+            Debug.Log(playerName + " attacks!");
+        }
+    }
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.magenta;
