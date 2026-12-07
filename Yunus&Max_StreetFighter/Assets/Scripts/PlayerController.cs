@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -10,12 +11,17 @@ public class PlayerController : MonoBehaviour
     [SerializeField] PlayerInput playerInput;
     [SerializeField] LayerMask groundLayer;
 
+    [Header("Animator")]
+    [SerializeField] Animator animator;
+    [SerializeField] int combo;
+
     [Header("Player Stats")]
     [SerializeField] float moveSpeed;
     [SerializeField] float jumpForce;
     [SerializeField] bool isGrounded;
 
     private InputAction move;
+    private InputAction attack;
     private String playerName;
 
     private void Start()
@@ -23,9 +29,12 @@ public class PlayerController : MonoBehaviour
         rigidbody = GetComponent<Rigidbody2D>();
         playerInput = GetComponent<PlayerInput>();
         move = playerInput.actions.FindAction("Move");
+        attack = playerInput.actions.FindAction("Attack");
         moveSpeed = 4f;
         jumpForce = 2f;
         playerName = transform.root.gameObject.name;
+
+        attack.performed += punch;
     }
 
     private void Update()
@@ -50,16 +59,29 @@ public class PlayerController : MonoBehaviour
             rigidbody.AddForce(Vector2.up * jumpForce);
             rigidbody.gravityScale = 0f;
         }
-        CombatAttack();
     }
 
-    private void CombatAttack()
+    void punch(InputAction.CallbackContext context)
     {
-        if (playerInput.actions["Attack"].triggered)
-        {
-            Debug.Log(playerName + " attacks!");
-        }
+        //if (playerInput.actions["Attack"].triggered)
+        //{
+        //    Debug.Log(playerName + " attacks!");
+        //}
+        combo++;
+        animator.SetInteger("Punch", combo);
+        //if(combo >= 3)
+        //{
+        //}
+        StartCoroutine(resetCombo());
     }
+
+    IEnumerator resetCombo()
+    {
+        yield return new WaitForSeconds(0.8f);
+        combo = 0;
+        animator.SetInteger("Punch", 0);
+    }
+
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.magenta;
