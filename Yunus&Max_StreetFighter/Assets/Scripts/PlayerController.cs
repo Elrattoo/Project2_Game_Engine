@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] Rigidbody2D rigidbody;
     [SerializeField] PlayerInput playerInput;
     [SerializeField] LayerMask groundLayer;
+    [SerializeField] Image healthbar;
 
     [Header("Animator")]
     [SerializeField] Animator animator;
@@ -75,9 +77,26 @@ public class PlayerController : MonoBehaviour
         StartCoroutine(resetCombo());
     }
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(collision.tag == "Attack")
+        {
+            Debug.Log("Punched");
+            animator.Play("Hit");
+            StartCoroutine(resetAnimator());
+            healthbar.fillAmount -= 0.5f;
+        }
+    }
+
+    IEnumerator resetAnimator()
+    {
+        yield return new WaitForSeconds(0.5f);
+        animator.Play("Idle");
+    }
+
     IEnumerator resetCombo()
     {
-        yield return new WaitForSeconds(0.8f);
+        yield return new WaitForSeconds(1f);
         combo = 0;
         animator.SetInteger("Punch", 0);
     }
@@ -87,4 +106,5 @@ public class PlayerController : MonoBehaviour
         Gizmos.color = Color.magenta;
         Gizmos.DrawRay(transform.position, -Vector2.up * 0.6f);
     }
+
 }
