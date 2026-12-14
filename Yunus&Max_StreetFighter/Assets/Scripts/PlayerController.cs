@@ -11,7 +11,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] Rigidbody2D rigidbody;
     [SerializeField] PlayerInput playerInput;
     [SerializeField] LayerMask groundLayer;
-    [SerializeField] Image healthbar;
+    [SerializeField] public Image healthbar;
 
     [Header("Animator")]
     [SerializeField] Animator animator;
@@ -32,8 +32,6 @@ public class PlayerController : MonoBehaviour
         playerInput = GetComponent<PlayerInput>();
         move = playerInput.actions.FindAction("Move");
         attack = playerInput.actions.FindAction("Attack");
-        moveSpeed = 4f;
-        jumpForce = 2f;
         playerName = transform.root.gameObject.name;
 
         attack.performed += punch;
@@ -47,7 +45,7 @@ public class PlayerController : MonoBehaviour
         rigidbody.transform.position += new Vector3(input.x, 0f, 0f) * moveSpeed * Time.deltaTime;
 
         //GroundCheck = Player on the ground
-        RaycastHit2D groundCheck = Physics2D.Raycast(transform.position, -Vector2.up, 0.6f, groundLayer);
+        RaycastHit2D groundCheck = Physics2D.Raycast(transform.position, -Vector2.up, 3.5f, groundLayer);
 
         if (groundCheck)
         {
@@ -90,7 +88,7 @@ public class PlayerController : MonoBehaviour
 
     IEnumerator resetAnimator()
     {
-        yield return new WaitForSeconds(0.5f);
+        yield return new WaitForSeconds(1f);
         animator.Play("Idle");
     }
 
@@ -104,7 +102,7 @@ public class PlayerController : MonoBehaviour
     private void OnDrawGizmos()
     {
         Gizmos.color = Color.magenta;
-        Gizmos.DrawRay(transform.position, -Vector2.up * 0.6f);
+        Gizmos.DrawRay(transform.position, -Vector2.up * 3.5f);
     }
 
 }
