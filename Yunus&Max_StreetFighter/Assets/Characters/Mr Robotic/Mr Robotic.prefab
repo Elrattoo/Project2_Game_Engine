@@ -393,8 +393,8 @@ MonoBehaviour:
   healthbar: {fileID: 1477677718448102765}
   animator: {fileID: 3032877583694250917}
   combo: 0
-  moveSpeed: 10
-  jumpForce: 15
+  moveSpeed: 7
+  jumpForce: 9
   isGrounded: 0
 --- !u!1 &3402187163538737147
 GameObject:

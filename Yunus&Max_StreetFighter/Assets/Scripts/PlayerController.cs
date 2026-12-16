@@ -82,7 +82,7 @@ public class PlayerController : MonoBehaviour
             Debug.Log("Punched");
             animator.Play("Hit");
             StartCoroutine(resetAnimator());
-            healthbar.fillAmount -= 0.5f;
+            healthbar.fillAmount -= 0.2f;
         }
     }
 

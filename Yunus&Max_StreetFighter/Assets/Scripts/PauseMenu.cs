@@ -14,11 +14,11 @@ public class PauseMenu : MonoBehaviour
 
     private void Update()
     {
-        //if(playerInput.actions["Pause"].triggered)
-        //{
-        //    pauseMenu.SetActive(true);
-        //    Time.timeScale = 0f;
-        //}
+        if(playerInput.actions["Pause"].triggered)
+        {
+            pauseMenu.SetActive(true);
+            Time.timeScale = 0f;
+        }
     }
 
     public void ResumeGame()

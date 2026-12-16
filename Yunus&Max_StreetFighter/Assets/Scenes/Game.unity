@@ -254,7 +254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pauseMenu: {fileID: 360553315}
-  playerInput: {fileID: 0}
+  playerInput: {fileID: 437028666}
 --- !u!1 &16683541
 GameObject:
   m_ObjectHideFlags: 0
@@ -2610,6 +2610,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   instance: {fileID: 0}
+  playerSelection: {fileID: 775185984}
   characters:
   - {fileID: 2658065574894704494, guid: c86081458905ebd4694913a15a119b61, type: 3}
   - {fileID: 3491121887996125127, guid: 288258238074c1b4093e115d344a7551, type: 3}
@@ -2619,7 +2620,6 @@ MonoBehaviour:
   readyPlayerTwo: 0
   playerOneSpawn: {fileID: 407194532}
   playerTwoSpawn: {fileID: 16683542}
-  distance: {x: 0, y: 0}
 --- !u!1 &775185984
 GameObject:
   m_ObjectHideFlags: 0

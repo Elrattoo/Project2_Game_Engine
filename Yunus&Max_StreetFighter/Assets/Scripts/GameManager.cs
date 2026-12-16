@@ -6,6 +6,9 @@ public class GameManager : MonoBehaviour
 {
     public GameManager instance;
 
+    [Header("Player Selection UI")]
+    [SerializeField] GameObject playerSelection;
+
     [Header("Character Selection")]
     public List<GameObject> characters;
     [Space (20)]
@@ -30,6 +33,7 @@ public class GameManager : MonoBehaviour
     {
         readyPlayerOne = false;
         readyPlayerTwo = false;
+        Time.timeScale = 0f;
     }
 
     // Update is called once per frame
@@ -58,7 +62,6 @@ public class GameManager : MonoBehaviour
             }
         }
 
-
     }
 
     public void spawnPlayerOne(int index)
@@ -68,6 +71,7 @@ public class GameManager : MonoBehaviour
         if(readyPlayerOne == true && readyPlayerTwo == true)
         {
             spawnPlayers();
+            readyPlayerOne = false;
         }
     }
 
@@ -78,6 +82,7 @@ public class GameManager : MonoBehaviour
         if (readyPlayerOne == true && readyPlayerTwo == true)
         {
             spawnPlayers();
+            readyPlayerTwo = false;
         }
     }
 
@@ -85,5 +90,8 @@ public class GameManager : MonoBehaviour
     {
        playerOne = Instantiate(playerOneSelectedPrefab, playerOneSpawn.position, transform.rotation);
        playerTwo = Instantiate(playerTwoSelectedPrefab, playerTwoSpawn.position, transform.rotation);
+       
+       playerSelection.SetActive(false);
+       Time.timeScale = 1f;
     }
 }
