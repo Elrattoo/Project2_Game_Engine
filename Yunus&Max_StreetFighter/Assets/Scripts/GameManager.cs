@@ -46,19 +46,23 @@ public class GameManager : MonoBehaviour
             if(distancePlayerOne < 0)
             {
                 playerOne.transform.localScale = new Vector3(-1, 1, 1);
+                Debug.Log("Player One" + distancePlayerOne);
             }
             else
             {
                 playerOne.transform.localScale = new Vector3(1, 1, 1);
+                Debug.Log("Player One" + distancePlayerOne);
             }
 
             if(distancePlayerTwo > 0)
             {
                 playerTwo.transform.localScale = new Vector3(-1, 1, 1);
+                Debug.Log("Player Two" + distancePlayerTwo);
             }
             else
             {
                 playerTwo.transform.localScale = new Vector3(1, 1, 1);
+                Debug.Log("Player Two" + distancePlayerTwo);
             }
         }
 
@@ -71,7 +75,6 @@ public class GameManager : MonoBehaviour
         if(readyPlayerOne == true && readyPlayerTwo == true)
         {
             spawnPlayers();
-            readyPlayerOne = false;
         }
     }
 
@@ -82,7 +85,6 @@ public class GameManager : MonoBehaviour
         if (readyPlayerOne == true && readyPlayerTwo == true)
         {
             spawnPlayers();
-            readyPlayerTwo = false;
         }
     }
 
